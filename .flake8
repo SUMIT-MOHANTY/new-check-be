@@ -1,0 +1,4 @@
+[flake8]
+# Exclude thirdparty and generated code
+exclude = node_modules,frontend/node_modules,backend/*/migrations
+max-line-length = 120
