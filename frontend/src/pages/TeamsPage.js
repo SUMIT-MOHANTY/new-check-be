@@ -61,6 +61,7 @@ const TeamsPage = () => {
                         <span className="text-gray-600">Teams</span>
                     </nav>
                     <h1 className="text-2xl font-bold">Team Management</h1>
+                <Button onClick={() => setShowInviteModal(true)} className="ml-auto">+ Invite Member</Button>
                 </div>
                 {isAdmin && (
                     <button

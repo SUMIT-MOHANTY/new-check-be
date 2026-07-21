@@ -1,7 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-from django.utils import timezone
 import uuid
+
 
 class User(AbstractUser):
     """
@@ -18,13 +18,12 @@ class User(AbstractUser):
     email = models.EmailField(unique=True)
     first_name = models.CharField(max_length=30)
     last_name = models.CharField(max_length=30)
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='member')
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='member')  # noqa: E501
     avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
     phone_number = models.CharField(max_length=20, blank=True)
     job_title = models.CharField(max_length=100, blank=True)
     department = models.CharField(max_length=100, blank=True)
     bio = models.TextField(blank=True)
-    timezone = models.CharField(max_length=50, default='UTC')
     language = models.CharField(max_length=10, default='en')
 
     # Status fields
@@ -62,13 +61,13 @@ class User(AbstractUser):
     @property
     def initials(self):
         """Return the user's initials."""
-        return f"{self.first_name[0] if self.first_name else ''}{self.last_name[0] if self.last_name else ''}".upper()
+        return f"{self.first_name[0] if self.first_name else ''}{self.last_name[0] if self.last_name else ''}".upper()  # noqa: E501
 
     def get_avatar_url(self):
         """Return the user's avatar URL or a default placeholder."""
         if self.avatar:
             return self.avatar.url
-        return f"/api/placeholder/64/64"
+        return "/api/placeholder/64/64"
 
     def has_role(self, role):
         """Check if user has a specific role."""
@@ -87,11 +86,12 @@ class User(AbstractUser):
         self.last_login_ip = ip_address
         self.save(update_fields=['last_login_ip'])
 
+
 class UserProfile(models.Model):
     """
     Additional profile information for users.
     """
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')  # noqa: E501
     date_of_birth = models.DateField(null=True, blank=True)
     address_line_1 = models.CharField(max_length=255, blank=True)
     address_line_2 = models.CharField(max_length=255, blank=True)

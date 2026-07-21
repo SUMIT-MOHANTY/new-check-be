@@ -64,6 +64,15 @@ const InviteModal = ({ isOpen, onClose, onInvite }) => {
                 </div>
 
                 <form onSubmit={handleSubmit} className="invite-form">
+    <label>Email</label>
+    <input type="email" name="email" required className="input" />
+    <label>Role</label>
+    <select name="role" className="select">
+    <label>Welcome Message (optional)</label>
+    <textarea name="message" rows="3" className="textarea" />
+      <option value="Admin">Admin</option>
+      <option value="Team Member">Team Member</option>
+    </select>
                     {error && (
                         <div className="error-message">
                             {error}

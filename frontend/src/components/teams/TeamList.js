@@ -89,6 +89,13 @@ const TeamList = () => {
     if (loading) return <div className="loading">Loading team members...</div>;
 
     return (
+  <input
+    type="text"
+    placeholder="Search members..."
+    data-testid="searchInput"
+    className="border rounded p-1 mb-2"
+    onChange={e => setSearch(e.target.value)}
+  />
         <div className="team-list">
             {error && (
                 <div className="error-message">
@@ -119,6 +126,7 @@ const TeamList = () => {
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
+                <span className="statusBadge">{member.status}</span>
                     </thead>
                     <tbody>
                         {filteredMembers.map(member => (

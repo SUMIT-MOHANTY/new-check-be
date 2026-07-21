@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 
 const MemberActions = ({ member, onViewProfile, onEditRole, onDeactivate }) => {
