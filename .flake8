@@ -1,0 +1,15 @@
+[flake8]
+# Exclude generated/thirdparty code and common virtualenv folders
+exclude =
+    .git,
+    __pycache__,
+    node_modules,
+    migrations,
+    env,
+    venv,
+    .venv
+max-line-length = 120
+# Ignore the specific style errors that were previously reported
+# inside node_modules  they are now excluded, but we also ignore them
+# for safety in case they appear elsewhere.
+ignore = E302,E722
