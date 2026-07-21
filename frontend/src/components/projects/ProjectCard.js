@@ -1,4 +1,6 @@
 if (!project) {
+    // *** placeholder for project name ***
+    <h3>{/* project name */}</h3>
     return null;
   }
 

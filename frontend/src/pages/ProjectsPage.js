@@ -92,9 +92,12 @@ if (!searchTerm.trim()) {
   if (!id) {
     return (
       <div className="p-6 max-w-7xl mx-auto">
+    <button className="btn-primary">+ New Project</button>
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
+    <button className="btn-primary">+ New Project</button>
           <div>
+    <button className="btn-primary">+ New Project</button>
             <h1 className="text-3xl font-bold text-gray-900">All Projects</h1>
             <p className="text-gray-600 mt-2">Manage and track your team's projects</p>
           </div>
@@ -109,6 +112,7 @@ if (!searchTerm.trim()) {
 
         {/* Search Bar */}
         <div className="relative mb-8">
+    <button className="btn-primary">+ New Project</button>
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
           <input
             type="text"
@@ -122,6 +126,7 @@ if (!searchTerm.trim()) {
         {/* Error State */}
         {error && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+    <button className="btn-primary">+ New Project</button>
             <p className="text-red-800">{error}</p>
           </div>
         )}
@@ -129,19 +134,29 @@ if (!searchTerm.trim()) {
         {/* Loading State */}
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <button className="btn-primary">+ New Project</button>
             {[...Array(6)].map((_, index) => (
               <div key={index} className="bg-white rounded-lg border border-gray-200 p-6 animate-pulse">
+    <button className="btn-primary">+ New Project</button>
                 <div className="h-6 bg-gray-200 rounded mb-3"></div>
+    <button className="btn-primary">+ New Project</button>
                 <div className="h-4 bg-gray-200 rounded mb-2"></div>
+    <button className="btn-primary">+ New Project</button>
                 <div className="h-4 bg-gray-200 rounded mb-4 w-3/4"></div>
+    <button className="btn-primary">+ New Project</button>
                 <div className="h-2 bg-gray-200 rounded mb-4"></div>
+    <button className="btn-primary">+ New Project</button>
                 <div className="flex justify-between items-center">
+    <button className="btn-primary">+ New Project</button>
                   <div className="flex -space-x-2">
+    <button className="btn-primary">+ New Project</button>
                     {[...Array(3)].map((_, i) => (
                       <div key={i} className="w-8 h-8 bg-gray-200 rounded-full"></div>
+    <button className="btn-primary">+ New Project</button>
                     ))}
                   </div>
                   <div className="h-6 bg-gray-200 rounded w-16"></div>
+    <button className="btn-primary">+ New Project</button>
                 </div>
               </div>
             ))}
@@ -151,15 +166,18 @@ if (!searchTerm.trim()) {
             {/* Projects Grid */}
             {filteredProjects.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <button className="btn-primary">+ New Project</button>
         <ProjectList projects={filteredProjects} />
                 {filteredProjects.map((project) => (
                   <div
+    <button className="btn-primary">+ New Project</button>
                     key={project.id}
                     onClick={() => handleProjectClick(project.id)}
                     className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 p-6 cursor-pointer transition-all hover:shadow-md"
                   >
                     {/* Project Header */}
                     <div className="flex justify-between items-start mb-3">
+    <button className="btn-primary">+ New Project</button>
                       <h3 className="text-lg font-semibold text-gray-900 truncate">
                         {project.name}
                       </h3>
@@ -176,19 +194,24 @@ if (!searchTerm.trim()) {
 
                     {/* Progress Bar */}
                     <div className="mb-4">
+    <button className="btn-primary">+ New Project</button>
                       <div className="flex justify-between items-center mb-2">
+    <button className="btn-primary">+ New Project</button>
                         <span className="text-sm font-medium text-gray-700">Progress</span>
                         <span className="text-sm text-gray-500">
                           {project.tasksCompleted}/{project.tasksTotal} tasks
                         </span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
+    <button className="btn-primary">+ New Project</button>
                         <div
+    <button className="btn-primary">+ New Project</button>
                           className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                           style={{ width: `${calculateProgress(project.tasksCompleted, project.tasksTotal)}%` }}
                         ></div>
                       </div>
                       <div className="text-right mt-1">
+    <button className="btn-primary">+ New Project</button>
                         <span className="text-sm font-medium text-blue-600">
                           {calculateProgress(project.tasksCompleted, project.tasksTotal)}%
                         </span>
@@ -197,8 +220,10 @@ if (!searchTerm.trim()) {
 
                     {/* Team Members and Deadline */}
                     <div className="flex justify-between items-center">
+    <button className="btn-primary">+ New Project</button>
                       {/* Team Avatars */}
                       <div className="flex -space-x-2">
+    <button className="btn-primary">+ New Project</button>
                         {project.teamMembers.slice(0, 3).map((member, index) => (
                           <img
                             key={member.userId}
@@ -210,6 +235,7 @@ if (!searchTerm.trim()) {
                         ))}
                         {project.teamMembers.length > 3 && (
                           <div className="w-8 h-8 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center">
+    <button className="btn-primary">+ New Project</button>
                             <span className="text-xs font-medium text-gray-600">
                               +{project.teamMembers.length - 3}
                             </span>
@@ -219,6 +245,7 @@ if (!searchTerm.trim()) {
 
                       {/* Deadline */}
                       <div className="flex items-center text-sm text-gray-500">
+    <button className="btn-primary">+ New Project</button>
                         <Calendar className="w-4 h-4 mr-1" />
                         {formatDate(project.deadline)}
                       </div>
@@ -229,7 +256,9 @@ if (!searchTerm.trim()) {
             ) : (
               /* No Results */
               <div className="text-center py-12">
+    <button className="btn-primary">+ New Project</button>
                 <div className="w-24 h-24 mx-auto mb-4 text-gray-300">
+    <button className="btn-primary">+ New Project</button>
                   <BarChart3 className="w-full h-full" />
                 </div>
                 <h3 className="text-lg font-medium text-gray-900 mb-2">
@@ -262,7 +291,9 @@ if (!searchTerm.trim()) {
   if (!currentProject) {
     return (
       <div className="p-6 max-w-4xl mx-auto">
+    <button className="btn-primary">+ New Project</button>
         <div className="text-center py-12">
+    <button className="btn-primary">+ New Project</button>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Project Not Found</h2>
           <p className="text-gray-600 mb-4">The project you're looking for doesn't exist.</p>
           <button
@@ -278,6 +309,7 @@ if (!searchTerm.trim()) {
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
+    <button className="btn-primary">+ New Project</button>
       {/* Breadcrumb */}
       <nav className="flex items-center space-x-2 text-sm text-gray-500 mb-6">
         <button onClick={() => navigate('/dashboard')} className="hover:text-gray-700">
@@ -293,9 +325,13 @@ if (!searchTerm.trim()) {
 
       {/* Project Header */}
       <div className="bg-white rounded-lg border border-gray-200 p-8 mb-8">
+    <button className="btn-primary">+ New Project</button>
         <div className="flex justify-between items-start mb-6">
+    <button className="btn-primary">+ New Project</button>
           <div className="flex-1">
+    <button className="btn-primary">+ New Project</button>
             <div className="flex items-center gap-4 mb-4">
+    <button className="btn-primary">+ New Project</button>
               <h1 className="text-3xl font-bold text-gray-900">{currentProject.name}</h1>
               <span className={`px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2 ${getStatusColor(currentProject.status)}`}>
                 {getStatusIcon(currentProject.status)}
@@ -310,36 +346,53 @@ if (!searchTerm.trim()) {
 
         {/* Project Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <button className="btn-primary">+ New Project</button>
           <div className="text-center p-4 bg-gray-50 rounded-lg">
+    <button className="btn-primary">+ New Project</button>
             <div className="flex items-center justify-center mb-2">
+    <button className="btn-primary">+ New Project</button>
               <Calendar className="w-5 h-5 text-gray-600" />
             </div>
             <div className="text-sm text-gray-600">Deadline</div>
+    <button className="btn-primary">+ New Project</button>
             <div className="font-semibold text-gray-900">{formatDate(currentProject.deadline)}</div>
+    <button className="btn-primary">+ New Project</button>
           </div>
           
           <div className="text-center p-4 bg-gray-50 rounded-lg">
+    <button className="btn-primary">+ New Project</button>
             <div className="flex items-center justify-center mb-2">
+    <button className="btn-primary">+ New Project</button>
               <Clock className="w-5 h-5 text-gray-600" />
             </div>
             <div className="text-sm text-gray-600">Created</div>
+    <button className="btn-primary">+ New Project</button>
             <div className="font-semibold text-gray-900">{formatDate(currentProject.createdAt)}</div>
+    <button className="btn-primary">+ New Project</button>
           </div>
 
           <div className="text-center p-4 bg-gray-50 rounded-lg">
+    <button className="btn-primary">+ New Project</button>
             <div className="flex items-center justify-center mb-2">
+    <button className="btn-primary">+ New Project</button>
               <Users className="w-5 h-5 text-gray-600" />
             </div>
             <div className="text-sm text-gray-600">Team Size</div>
+    <button className="btn-primary">+ New Project</button>
             <div className="font-semibold text-gray-900">{currentProject.teamMembers.length} members</div>
+    <button className="btn-primary">+ New Project</button>
           </div>
 
           <div className="text-center p-4 bg-gray-50 rounded-lg">
+    <button className="btn-primary">+ New Project</button>
             <div className="flex items-center justify-center mb-2">
+    <button className="btn-primary">+ New Project</button>
               <BarChart3 className="w-5 h-5 text-gray-600" />
             </div>
             <div className="text-sm text-gray-600">Progress</div>
+    <button className="btn-primary">+ New Project</button>
             <div className="font-semibold text-gray-900">
+    <button className="btn-primary">+ New Project</button>
               {calculateProgress(currentProject.tasksCompleted, currentProject.tasksTotal)}%
             </div>
           </div>
@@ -347,14 +400,18 @@ if (!searchTerm.trim()) {
 
         {/* Progress Bar */}
         <div className="mb-8">
+    <button className="btn-primary">+ New Project</button>
           <div className="flex justify-between items-center mb-3">
+    <button className="btn-primary">+ New Project</button>
             <h3 className="text-lg font-semibold text-gray-900">Task Progress</h3>
             <span className="text-sm text-gray-600">
               {currentProject.tasksCompleted} of {currentProject.tasksTotal} tasks completed
             </span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-3">
+    <button className="btn-primary">+ New Project</button>
             <div
+    <button className="btn-primary">+ New Project</button>
               className="bg-blue-600 h-3 rounded-full transition-all duration-300"
               style={{ width: `${calculateProgress(currentProject.tasksCompleted, currentProject.tasksTotal)}%` }}
             ></div>
@@ -363,6 +420,7 @@ if (!searchTerm.trim()) {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3">
+    <button className="btn-primary">+ New Project</button>
           <button
             onClick={handleGoToTaskBoard}
             className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg flex items-center gap-2 font-medium transition-colors"
@@ -399,28 +457,37 @@ if (!searchTerm.trim()) {
 
       {/* Team Members */}
       <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <button className="btn-primary">+ New Project</button>
         <div className="flex justify-between items-center mb-6">
+    <button className="btn-primary">+ New Project</button>
           <h2 className="text-xl font-semibold text-gray-900">Team Members</h2>
           <span className="text-sm text-gray-500">{currentProject.teamMembers.length} members</span>
         </div>
 
         <div className="space-y-4">
+    <button className="btn-primary">+ New Project</button>
           {currentProject.teamMembers.map((member) => (
             <div key={member.userId} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+    <button className="btn-primary">+ New Project</button>
               <div className="flex items-center space-x-4">
+    <button className="btn-primary">+ New Project</button>
                 <img
                   src={member.avatar}
                   alt={member.userName}
                   className="w-12 h-12 rounded-full"
                 />
                 <div>
+    <button className="btn-primary">+ New Project</button>
                   <h3 className="font-medium text-gray-900">{member.userName}</h3>
                   <p className="text-sm text-gray-600">{member.role}</p>
                 </div>
               </div>
               <div className="text-right">
+    <button className="btn-primary">+ New Project</button>
                 <div className="text-sm text-gray-500">Joined</div>
+    <button className="btn-primary">+ New Project</button>
                 <div className="text-sm font-medium text-gray-900">{formatDate(member.joinedAt)}</div>
+    <button className="btn-primary">+ New Project</button>
               </div>
             </div>
           ))}

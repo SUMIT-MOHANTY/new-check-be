@@ -282,4 +282,6 @@ if (id) {
   );
 };
 
+    // *** placeholder for full description ***
+    <p>{/* full description */}</p>
 export default ProjectDetails;
